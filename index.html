@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Kognitiivinen harjoituskoe</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="app">
+
+    <!-- HUB -->
+    <section id="view-hub" class="view" aria-labelledby="hub-title">
+      <div class="container">
+        <h1 id="hub-title">Kognitiivinen harjoituskoe</h1>
+        <p class="lead">Valitse koko koe tai yksittäinen harjoitusosio.</p>
+
+        <div class="hub-mode" role="radiogroup" aria-label="Testin tyyppi">
+          <label class="hub-mode-option">
+            <input type="radio" name="hub-mode" value="full" checked />
+            <span>Koko koe</span>
+          </label>
+          <label class="hub-mode-option">
+            <input type="radio" name="hub-mode" value="single" />
+            <span>Yksi osio</span>
+          </label>
+        </div>
+
+        <div id="hub-full-options">
+          <p class="section-label">Valitse osiot</p>
+          <div class="module-checks">
+            <label><input type="checkbox" data-module-check="reaction" checked /> Reaktiotesti</label>
+            <label><input type="checkbox" data-module-check="focus" checked /> Keskittymiskyky</label>
+            <label><input type="checkbox" data-module-check="memory" checked /> Työllinen sanamuisti</label>
+            <label><input type="checkbox" data-module-check="map" checked /> Muistipeli (kartta)</label>
+            <label><input type="checkbox" data-module-check="blocks" checked /> Palikkatehtävä</label>
+          </div>
+          <button type="button" id="btn-select-all" class="btn btn-ghost btn-small">Valitse kaikki</button>
+        </div>
+
+        <div id="hub-single-options" hidden>
+          <p class="section-label">Valitse osio</p>
+          <div class="module-cards">
+            <button type="button" class="module-card" data-module-id="reaction">
+              <span class="module-card-title">Reaktiotesti</span>
+              <span class="module-card-best">Paras: <span data-best="reaction">–</span></span>
+            </button>
+            <button type="button" class="module-card" data-module-id="focus">
+              <span class="module-card-title">Keskittymiskyky</span>
+              <span class="module-card-best">Paras: <span data-best="focus">–</span></span>
+            </button>
+            <button type="button" class="module-card" data-module-id="memory">
+              <span class="module-card-title">Sanamuisti</span>
+              <span class="module-card-best">Paras: <span data-best="memory">–</span></span>
+            </button>
+            <button type="button" class="module-card" data-module-id="map">
+              <span class="module-card-title">Muistipeli</span>
+              <span class="module-card-best">Paras: <span data-best="map">–</span></span>
+            </button>
+            <button type="button" class="module-card" data-module-id="blocks">
+              <span class="module-card-title">Palikat</span>
+              <span class="module-card-best">Paras: <span data-best="blocks">–</span></span>
+            </button>
+          </div>
+        </div>
+
+        <details class="hub-settings-details" open>
+          <summary>Asetukset</summary>
+
+          <div class="hub-settings" data-module="reaction">
+            <h3>Reaktiotesti</h3>
+            <label>Kierrokset: <span data-module-value="reaction" data-setting-value="rounds">8</span>
+              <input type="range" data-setting="rounds" min="5" max="15" value="8" />
+            </label>
+          </div>
+
+          <div class="hub-settings" data-module="focus">
+            <h3>Keskittymiskyky</h3>
+            <label>Kierrokset: <span data-module-value="focus" data-setting-value="rounds">8</span>
+              <input type="range" data-setting="rounds" min="5" max="12" value="8" />
+            </label>
+          </div>
+
+          <div class="hub-settings" data-module="memory">
+            <h3>Sanamuisti</h3>
+            <label>Kierrokset: <span data-module-value="memory" data-setting-value="rounds">5</span>
+              <input type="range" data-setting="rounds" min="3" max="10" value="5" />
+            </label>
+          </div>
+
+          <div class="hub-settings" data-module="map">
+            <h3>Muistipeli</h3>
+            <label>Ruudukko:
+              <select data-setting="grid">
+                <option value="3x3">3×3 (helppo)</option>
+                <option value="4x4">4×4</option>
+                <option value="4x5">4×5 (vaikea)</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="hub-settings" data-module="blocks">
+            <h3>Palikat</h3>
+            <label>Kierrokset: <span data-module-value="blocks" data-setting-value="rounds">6</span>
+              <input type="range" data-setting="rounds" min="5" max="10" value="6" />
+            </label>
+          </div>
+        </details>
+
+        <button id="btn-hub-start" class="btn btn-primary btn-large" type="button">Aloita</button>
+        <p class="best-result">Koko koe – paras: <strong id="hub-best-full">–</strong></p>
+      </div>
+    </section>
+
+    <!-- MODUULIN INTRO -->
+    <section id="view-module-intro" class="view" hidden>
+      <div class="container container-center">
+        <p id="module-intro-badge" class="module-badge">Osa 1 / 5</p>
+        <h2 id="module-intro-title">Otsikko</h2>
+        <p id="module-intro-desc" class="lead">Kuvaus</p>
+        <button id="btn-module-start" class="btn btn-primary btn-large" type="button">Aloita osio</button>
+      </div>
+    </section>
+
+    <!-- MODUULIN LYHYT TULOS -->
+    <section id="view-module-result" class="view" hidden>
+      <div class="container container-center">
+        <h2 id="module-result-title">Tulos</h2>
+        <div class="score-card">
+          <span id="module-result-percent" class="score-percent">0 %</span>
+          <span id="module-result-points" class="score-sub">0 / 0</span>
+        </div>
+        <p id="module-result-details" class="result-summary"></p>
+        <button id="btn-module-continue" class="btn btn-primary btn-large" type="button">Jatka</button>
+      </div>
+    </section>
+
+    <!-- KOKONAISYHTEENVETO -->
+    <section id="view-summary" class="view" hidden>
+      <div class="container">
+        <h2>Kokonaistulos</h2>
+        <div class="score-card">
+          <span id="summary-percent" class="score-percent">0 %</span>
+          <span id="summary-points" class="score-sub">0 / 0 pistettä</span>
+        </div>
+        <ul id="summary-modules-list" class="summary-list"></ul>
+        <button id="btn-summary-home" class="btn btn-primary btn-large" type="button">Takaisin alkuun</button>
+      </div>
+    </section>
+
+    <!-- SANAMUISTI -->
+    <section id="view-memory-word" class="view" hidden>
+      <div class="progress-bar"><div id="memory-progress-fill" class="progress-fill"></div></div>
+      <div class="round-indicator">Kierros <span id="memory-round-current">1</span> / <span id="memory-round-total">5</span></div>
+      <div class="container container-center">
+        <p id="memory-word-text" class="word" aria-live="assertive">–</p>
+      </div>
+    </section>
+
+    <section id="view-memory-math" class="view" hidden>
+      <div class="round-indicator">Kierros <span id="memory-round-current-math">1</span> / <span id="memory-round-total-math">5</span></div>
+      <div class="container container-center">
+        <p class="math-prompt">Onko väite oikein?</p>
+        <p id="memory-math-question" class="math" aria-live="polite">–</p>
+        <div class="answer-buttons">
+          <button id="memory-btn-correct" class="btn btn-success btn-large" type="button">Oikein</button>
+          <button id="memory-btn-wrong" class="btn btn-danger btn-large" type="button">Väärin</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-memory-recall" class="view" hidden>
+      <div class="container">
+        <h2>Muistele sanat</h2>
+        <p class="lead">Kirjoita sanat järjestyksessä.</p>
+        <form id="memory-recall-form" class="recall-form" autocomplete="off">
+          <input id="memory-recall-input" type="text" autocapitalize="none" spellcheck="false" placeholder="Sana" maxlength="20" />
+          <button class="btn btn-primary" type="submit">Lisää</button>
+        </form>
+        <ol id="memory-recalled-list" class="recalled-list"></ol>
+        <button id="memory-btn-finish" class="btn btn-success btn-large" type="button">Valmis</button>
+      </div>
+    </section>
+
+    <section id="view-memory-results" class="view" hidden>
+      <div class="container">
+        <h2>Sanamuisti – tulokset</h2>
+        <div class="score-card">
+          <span id="memory-score-percent" class="score-percent">0 %</span>
+          <span class="score-sub"><span id="memory-score-points">0</span> / <span id="memory-score-max">0</span></span>
+        </div>
+        <p class="result-summary">
+          Paikallaan: <strong id="memory-words-correct">0</strong> ·
+          Väärässä paikassa: <strong id="memory-words-misplaced">0</strong> ·
+          Sanoja: <strong id="memory-words-total">0</strong>
+        </p>
+        <p class="result-summary">Matikka: <strong id="memory-math-correct-count">0</strong> / <strong id="memory-math-total-count">0</strong></p>
+        <ol id="memory-word-comparison" class="word-comparison"></ol>
+        <ol id="memory-math-comparison" class="math-comparison"></ol>
+        <button id="memory-btn-results-done" class="btn btn-primary btn-large" type="button">Jatka</button>
+      </div>
+    </section>
+
+    <!-- REAKTIOTESTI -->
+    <section id="view-reaction" class="view" hidden>
+      <div class="container container-center">
+        <p class="round-indicator" id="reaction-round">Kierros 1 / 8</p>
+        <p id="reaction-status" class="reaction-status wait">Odota…</p>
+        <div id="reaction-stimulus" class="reaction-stimulus" hidden>
+          <span class="reaction-go-text">PAINA!</span>
+        </div>
+        <button id="reaction-btn" class="btn btn-primary btn-large reaction-btn" type="button">Painike</button>
+        <p class="hint">Älä paina ennen vihreää signaalia.</p>
+      </div>
+    </section>
+
+    <!-- KESKITTYMISKYKY -->
+    <section id="view-focus" class="view" hidden>
+      <div class="container container-center">
+        <p class="round-indicator" id="focus-round">Kierros 1 / 8</p>
+        <p id="focus-instruction" class="focus-instruction">Paina nappia, kun näet sinisen ympyrän</p>
+        <div id="focus-target" class="focus-target" hidden></div>
+        <p id="focus-feedback" class="focus-feedback wait">Odota…</p>
+        <button id="focus-btn" class="btn btn-primary btn-large" type="button">Painike</button>
+      </div>
+    </section>
+
+    <!-- KARTTA -->
+    <section id="view-map" class="view" hidden>
+      <div class="container">
+        <h2 id="map-phase-title">Muista paikat</h2>
+        <p id="map-question" class="map-question lead"></p>
+        <div id="map-grid" class="map-grid" role="group" aria-label="Karttaruudukko"></div>
+      </div>
+    </section>
+
+    <!-- PALIKAT -->
+    <section id="view-blocks" class="view" hidden>
+      <div class="container">
+        <p class="round-indicator" id="blocks-round">Kierros 1 / 6</p>
+        <p id="blocks-prompt" class="lead blocks-prompt"></p>
+        <div class="blocks-layout">
+          <div class="blocks-source-wrap">
+            <p class="blocks-label">Alkuperäinen</p>
+            <div id="blocks-source" class="blocks-source"></div>
+          </div>
+          <div class="blocks-options-wrap">
+            <p class="blocks-label">Valitse oikea</p>
+            <div id="blocks-options" class="blocks-options"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="data/words.js"></script>
+  <script src="data/map-places.js"></script>
+  <script src="data/block-shapes.js"></script>
+  <script src="js/shared/utils.js"></script>
+  <script src="js/shared/scoring.js"></script>
+  <script src="js/shared/views.js"></script>
+  <script src="js/shared/storage.js"></script>
+  <script src="js/modules/registry.js"></script>
+  <script src="js/modules/reaction.js"></script>
+  <script src="js/modules/focus.js"></script>
+  <script src="js/modules/memory.js"></script>
+  <script src="js/modules/map.js"></script>
+  <script src="js/modules/blocks.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

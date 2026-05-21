@@ -1,0 +1,23 @@
+// Paikat muistipelille: nimi, emoji/ikoni, taustaväri
+const MAP_PLACES = [
+  { name: "järvi", icon: "🌊", color: "#0ea5e9" },
+  { name: "metsä", icon: "🌲", color: "#16a34a" },
+  { name: "talo", icon: "🏠", color: "#f59e0b" },
+  { name: "vuori", icon: "⛰️", color: "#64748b" },
+  { name: "polku", icon: "🛤️", color: "#a16207" },
+  { name: "silta", icon: "🌉", color: "#6366f1" },
+  { name: "niitty", icon: "🌾", color: "#84cc16" },
+  { name: "kivi", icon: "🪨", color: "#78716c" },
+  { name: "lampi", icon: "💧", color: "#06b6d4" },
+  { name: "puu", icon: "🌳", color: "#15803d" },
+  { name: "luola", icon: "🕳️", color: "#57534e" },
+  { name: "tori", icon: "🏛️", color: "#dc2626" },
+  { name: "ranta", icon: "🏖️", color: "#fbbf24" },
+  { name: "pelto", icon: "🌿", color: "#65a30d" },
+  { name: "joki", icon: "〰️", color: "#0284c7" },
+  { name: "mökki", icon: "🏡", color: "#ea580c" },
+  { name: "kukka", icon: "🌸", color: "#ec4899" },
+  { name: "kallio", icon: "🗻", color: "#94a3b8" },
+  { name: "lahti", icon: "⚓", color: "#2563eb" },
+  { name: "niemi", icon: "📍", color: "#7c3aed" },
+];
